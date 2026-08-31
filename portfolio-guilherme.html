@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guilherme — Desenvolvedor Full Stack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Georgia&family=Big+Shoulders+Display:wght@600;700;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#121316;
+    --bg-panel:#1b1d21;
+    --bg-panel-2:#202226;
+    --line:#2c2f34;
+    --text-primary:#f2f1ed;
+    --text-muted:#93979e;
+    --chrome:#c9ced6;
+    --signature:#c07a2e;
+    --signature-glow:#e0995a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg-deep);
+    color:var(--text-primary);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:920px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(18,19,22,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;}
+  .logo{
+    font-family:Georgia,serif;font-weight:700;font-size:24px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .logo .box{
+    width:32px;height:32px;border:1px solid var(--signature);
+    display:flex;align-items:center;justify-content:center;
+    font-family:Georgia,serif;font-size:17px;color:var(--text-primary);
+  }
+  .navlinks{display:flex;gap:32px;font-size:14px;color:var(--text-muted);font-weight:500;}
+  .navlinks a:hover{color:var(--text-primary);}
+  .nav-cta{
+    background:var(--signature);color:#151515;font-weight:700;
+    padding:10px 18px;border-radius:2px;font-size:13px;
+    text-transform:uppercase;letter-spacing:0.05em;
+  }
+  @media (max-width:700px){.navlinks{display:none;}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;padding:170px 0 100px;overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse 700px 450px at 85% -10%, rgba(192,122,46,0.15), transparent 60%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--signature);
+    letter-spacing:0.14em;text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;margin-bottom:26px;
+  }
+  .eyebrow::before{content:'';width:24px;height:1px;background:var(--signature);}
+  .hero h1{
+    font-family:Georgia,serif;font-weight:700;
+    font-size:clamp(38px,6vw,64px);line-height:1.08;
+    max-width:640px;margin-bottom:24px;
+  }
+  .hero h1 em{font-style:normal;color:var(--signature);}
+  .hero p.lead{
+    font-size:18px;color:var(--text-muted);max-width:480px;
+    line-height:1.65;margin-bottom:40px;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--signature);color:#151515;padding:15px 28px;
+    font-weight:700;font-size:14px;border-radius:2px;
+    text-transform:uppercase;letter-spacing:0.05em;
+    display:inline-flex;align-items:center;gap:10px;
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(192,122,46,0.35);}
+  .btn-ghost{
+    border:1px solid var(--line);color:var(--text-primary);
+    padding:15px 26px;font-size:14px;font-weight:600;border-radius:2px;
+  }
+  .btn-ghost:hover{border-color:var(--signature);color:var(--signature);}
+
+  /* ---------- STRIP STATS ---------- */
+  .strip{border-bottom:1px solid var(--line);background:var(--bg-panel);}
+  .strip .wrap{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    padding:36px 28px;
+  }
+  .strip-item{padding:0 20px;border-right:1px solid var(--line);}
+  .strip-item:last-child{border-right:none;}
+  .strip-item .n{font-family:Georgia,serif;font-weight:700;font-size:30px;color:var(--signature);}
+  .strip-item .l{font-size:13px;color:var(--text-muted);margin-top:4px;}
+  @media (max-width:700px){
+    .strip .wrap{grid-template-columns:1fr;gap:20px;}
+    .strip-item{border-right:none;border-bottom:1px solid var(--line);padding-bottom:20px;}
+    .strip-item:last-child{border-bottom:none;padding-bottom:0;}
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:100px 0;}
+  .section-head{max-width:560px;margin-bottom:56px;}
+  .section-eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--signature);
+    letter-spacing:0.12em;text-transform:uppercase;margin-bottom:14px;
+  }
+  .section-head h2{
+    font-family:Georgia,serif;font-weight:700;
+    font-size:clamp(28px,4vw,40px);line-height:1.12;
+  }
+
+  /* ---------- SERVICES ---------- */
+  .services{border-bottom:1px solid var(--line);}
+  .pkg-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .pkg-card{
+    border:1px solid var(--line);border-radius:4px;padding:36px 32px;
+    background:var(--bg-panel);position:relative;
+  }
+  .pkg-card.featured{border-color:var(--signature);background:var(--bg-panel-2);}
+  .pkg-tag{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--signature);
+    letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px;display:block;
+  }
+  .pkg-card h3{font-family:Georgia,serif;font-size:24px;margin-bottom:14px;}
+  .pkg-price{font-family:'IBM Plex Mono',monospace;font-size:28px;color:var(--text-primary);margin-bottom:6px;}
+  .pkg-price span{font-size:13px;color:var(--text-muted);}
+  .pkg-maint{font-size:13px;color:var(--text-muted);margin-bottom:22px;}
+  .pkg-list{list-style:none;}
+  .pkg-list li{
+    font-size:14px;color:var(--text-muted);padding:9px 0;
+    border-top:1px solid var(--line);display:flex;gap:10px;
+  }
+  .pkg-list li::before{content:'—';color:var(--signature);flex-shrink:0;}
+  @media (max-width:700px){.pkg-grid{grid-template-columns:1fr;}}
+
+  /* ---------- WHY ---------- */
+  .why{background:var(--bg-panel);border-bottom:1px solid var(--line);}
+  .why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;}
+  .why-item{padding-top:20px;border-top:1px solid var(--line);}
+  .why-item .idx{font-family:'IBM Plex Mono',monospace;color:var(--signature);font-size:12px;margin-bottom:10px;}
+  .why-item h4{font-family:Georgia,serif;font-size:19px;margin-bottom:8px;}
+  .why-item p{font-size:14px;color:var(--text-muted);line-height:1.6;}
+  @media (max-width:700px){.why-grid{grid-template-columns:1fr;}}
+
+  /* ---------- CONTACT ---------- */
+  .contact .wrap{text-align:center;}
+  .contact-card{
+    background:linear-gradient(160deg, var(--bg-panel) 0%, var(--bg-panel-2) 100%);
+    border:1px solid var(--line);border-radius:4px;
+    padding:70px 40px;
+  }
+  .contact-card h2{
+    font-family:Georgia,serif;font-weight:700;
+    font-size:clamp(28px,5vw,46px);margin-bottom:18px;
+  }
+  .contact-card p{color:var(--text-muted);font-size:16px;margin-bottom:36px;}
+  .contact-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;}
+  .contact-chip{
+    display:flex;align-items:center;gap:10px;
+    border:1px solid var(--line);padding:14px 22px;border-radius:2px;
+    font-size:14px;font-weight:500;transition:border-color 0.2s ease, color 0.2s ease;
+  }
+  .contact-chip:hover{border-color:var(--signature);color:var(--signature);}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:50px 0;border-top:1px solid var(--line);}
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:13px;color:var(--text-muted);flex-wrap:wrap;gap:14px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><span class="box">G</span>Guilherme</div>
+    <div class="navlinks">
+      <a href="#servicos">Serviços</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <a href="https://wa.me/5511930631668" class="nav-cta">Falar no WhatsApp</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Desenvolvedor Full Stack</div>
+    <h1>Sites e sistemas que <em>fazem seu negócio</em> funcionar melhor.</h1>
+    <p class="lead">Do site institucional simples ao sistema completo com agendamento — desenvolvido sob medida, com suporte contínuo depois da entrega.</p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/5511930631668" class="btn-primary">Pedir orçamento →</a>
+      <a href="#servicos" class="btn-ghost">Ver pacotes e preços</a>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="strip-item"><div class="n">Full Stack</div><div class="l">Python/Django + .NET/C#</div></div>
+    <div class="strip-item"><div class="n">Sob medida</div><div class="l">Sistemas com banco de dados real</div></div>
+    <div class="strip-item"><div class="n">Suporte</div><div class="l">Acompanhamento após a entrega</div></div>
+  </div>
+</div>
+
+<section class="services" id="servicos">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">Pacotes</div>
+      <h2>Escolha o que o seu negócio precisa hoje.</h2>
+    </div>
+    <div class="pkg-grid">
+      <div class="pkg-card">
+        <span class="pkg-tag">Pacote 01</span>
+        <h3>Site Institucional</h3>
+        <div class="pkg-price">Sob consulta</div>
+        <div class="pkg-maint">+ manutenção mensal</div>
+        <ul class="pkg-list">
+          <li>Site responsivo (desktop e celular)</li>
+          <li>Páginas de serviços, sobre e contato</li>
+          <li>Botão de contato direto via WhatsApp</li>
+        </ul>
+        <a href="https://wa.me/5511930631668" class="btn-primary" style="margin-top:22px;width:100%;justify-content:center;">Pedir orçamento →</a>
+      </div>
+      <div class="pkg-card featured">
+        <span class="pkg-tag">Pacote 02 · mais completo</span>
+        <h3>Site com Agendamento</h3>
+        <div class="pkg-price">Sob consulta</div>
+        <div class="pkg-maint">+ manutenção mensal</div>
+        <ul class="pkg-list">
+          <li>Tudo do pacote Site Institucional</li>
+          <li>Sistema de agendamento com backend próprio</li>
+          <li>Mensagem automática enviada para o WhatsApp</li>
+          <li>Identidade visual mais elaborada</li>
+        </ul>
+        <a href="https://wa.me/5511930631668" class="btn-primary" style="margin-top:22px;width:100%;justify-content:center;">Pedir orçamento →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="diferenciais">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">Por que trabalhar comigo</div>
+      <h2>Não é só um site — é uma ferramenta que cresce com você.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="idx">01</div>
+        <h4>Sistema, não só aparência</h4>
+        <p>Agendamento, catálogo e painel administrativo com banco de dados de verdade — não apenas uma página estática.</p>
+      </div>
+      <div class="why-item">
+        <div class="idx">02</div>
+        <h4>Prova visual antes de fechar</h4>
+        <p>Antes de qualquer compromisso, eu apresento um protótipo real com o nome e a identidade do seu negócio.</p>
+      </div>
+      <div class="why-item">
+        <div class="idx">03</div>
+        <h4>Integração com WhatsApp</h4>
+        <p>Formulários e agendamentos conversam direto com a ferramenta que seus clientes já usam no dia a dia.</p>
+      </div>
+      <div class="why-item">
+        <div class="idx">04</div>
+        <h4>Suporte contínuo</h4>
+        <p>Depois que o site está no ar, sigo dando manutenção — sem fidelidade obrigatória, sem sumir após a entrega.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="wrap">
+    <div class="contact-card">
+      <h2>Vamos colocar seu negócio no ar?</h2>
+      <p>Resposta rápida, sem intermediário — fale direto comigo.</p>
+      <div class="contact-links">
+        <a href="https://wa.me/5511930631668" class="contact-chip">WhatsApp — (11) 93063-1668</a>
+        <a href="https://instagram.com/guilhermedev.web" class="contact-chip">Instagram — @guilhermedev.web</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-bottom">
+    <div>© Guilherme — Desenvolvedor Full Stack</div>
+    <div>São Paulo, SP</div>
+  </div>
+</footer>
+
+</body>
+</html>
